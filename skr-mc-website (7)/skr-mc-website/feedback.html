@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Feedback | SKR MC SERVER</title><link rel="stylesheet" href="css/auth.css">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script></head><body data-page="feedback">
+<header class="topbar"><a class="brand" href="index.html"><img src="assets/logo.svg" alt="SKR"> SKR MC SERVER</a>
+<nav class="nav-links"><a href="index.html">Home</a><a href="about.html">About</a><a href="rules.html">Rules</a><a href="gallery.html">Gallery</a><a href="feedback.html">Feedback</a>
+<a class="btn btn-outline" data-auth="out" href="login.html">Login</a>
+<a class="btn btn-outline" data-auth="out" href="signup.html">Create Account</a>
+<a class="btn btn-outline hidden" data-auth="in" href="account.html">👤 <span data-user-name></span></a>
+<a class="btn btn-outline hidden" data-auth="in" href="#" data-logout>Logout</a></nav></header>
+<main class="wrap"><div class="card wide">
+<h1>Send Feedback</h1><p class="sub">Help us make SKR MC SERVER better. Suggestions, bugs, or just say hi!</p>
+<div id="msg" class="msg"></div>
+<form id="fbForm" novalidate>
+<div class="field"><label>Your name</label><input name="name" placeholder="Steve_Gamer"></div>
+<div class="field"><label>Email (optional)</label><input type="email" name="email" placeholder="you@example.com"></div>
+<div class="field"><label>Category</label><select name="category"><option>Suggestion</option><option>Bug report</option><option>Server experience</option><option>Website</option><option>Other</option></select></div>
+<div class="field"><label>Rating</label><div class="stars">
+<input type="radio" name="rating" id="s5" value="5"><label for="s5">★</label>
+<input type="radio" name="rating" id="s4" value="4"><label for="s4">★</label>
+<input type="radio" name="rating" id="s3" value="3"><label for="s3">★</label>
+<input type="radio" name="rating" id="s2" value="2"><label for="s2">★</label>
+<input type="radio" name="rating" id="s1" value="1"><label for="s1">★</label></div></div>
+<div class="field"><label>Your feedback</label><textarea name="message" maxlength="1000" placeholder="Tell us what you think..."></textarea></div>
+<button class="btn btn-primary" type="submit">Submit Feedback</button></form>
+<div class="fb-list"><h1 style="font-size:20px;text-align:left">Recent feedback</h1><div id="fbList" style="margin-top:14px"></div></div>
+</div></main><script src="js/auth.js"></script><script src="js/feedback.js"></script></body></html>

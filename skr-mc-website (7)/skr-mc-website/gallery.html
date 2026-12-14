@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gallery | SKR MC SERVER</title><link rel="icon" href="assets/logo.svg"><link rel="stylesheet" href="css/auth.css">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script></head><body data-page="gallery">
+<header class="topbar"><a class="brand" href="index.html"><img src="assets/logo.svg" alt="SKR"> SKR MC SERVER</a>
+<nav class="nav-links"><a href="index.html">Home</a><a href="about.html">About</a><a href="rules.html">Rules</a><a href="gallery.html">Gallery</a><a href="feedback.html">Feedback</a>
+<a class="btn btn-outline" data-auth="out" href="login.html">Login</a>
+<a class="btn btn-outline" data-auth="out" href="signup.html">Create Account</a>
+<a class="btn btn-outline hidden" data-auth="in" href="account.html">👤 <span data-user-name></span></a>
+<a class="btn btn-outline hidden" data-auth="in" href="#" data-logout>Logout</a></nav></header>
+<main class="page" style="max-width:1100px"><h1>Server <span>Gallery</span></h1><p class="sub">Photos and videos from SKR MC SERVER. Click a photo to enlarge.</p>
+<div class="gtabs"><button class="btn btn-outline active" data-tab="photos">📷 Photos</button><button class="btn btn-outline" data-tab="videos">🎬 Videos</button></div>
+<div class="pgrid" id="pg"></div>
+<div class="vgrid hidden" id="vg"></div>
+<div class="panel hidden" id="empty"><p id="emptyTxt"></p></div></main>
+<div id="lightbox" style="position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;place-items:center;z-index:50;cursor:zoom-out"><img style="max-width:92%;max-height:90%;border-radius:12px" alt=""></div>
+<style>.gtabs{display:flex;gap:10px;margin:18px 0 22px}.gtabs .btn.active{background:#8f3dff;border-color:#8f3dff}.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}.vgrid video{width:100%;border-radius:12px;border:1px solid var(--line);background:#000}</style>
+<script src="js/gallery-data.js"></script>
+<script>
+const G=window.SKR_GALLERY||{},pg=document.getElementById("pg"),vg=document.getElementById("vg"),lb=document.getElementById("lightbox"),li=lb.querySelector("img");
+const counts={photos:0,videos:0};let tab="photos",pending=0;
+const photoList=(G.photos&&G.photos.length)?G.photos:Array.from({length:40},(_,i)=>(i+1)+".jpg");
+const videoList=(G.videos&&G.videos.length)?G.videos:Array.from({length:10},(_,i)=>(i+1)+".mp4");
+function check(){document.getElementById("emptyTxt").innerHTML=tab==="photos"?"No photos yet. Put images in <code>assets/screenshots/</code> (see README).":"No videos yet. Put .mp4 files in <code>assets/videos/</code> (see README).";
+ document.getElementById("empty").classList.toggle("hidden",counts[tab]>0||pending>0);}
+photoList.forEach((n,k)=>{pending++;const im=new Image();im.style.order=k;im.alt="SKR MC SERVER photo";im.decoding="async";im.src="assets/screenshots/thumbs/"+n;im.dataset.full="assets/screenshots/"+n;
+ im.onload=()=>{counts.photos++;pg.append(im);pending--;check()};im.onerror=()=>{pending--;check()};im.onclick=()=>{li.src=im.dataset.full;lb.style.display="grid"};});
+videoList.forEach((n,k)=>{pending++;const v=document.createElement("video");v.style.order=k;v.controls=true;v.preload="none";v.poster="assets/videos/poster"+n.replace(/\.[^.]+$/,"")+".jpg";v.playsInline=true;v.src="assets/videos/"+n;
+ v.onloadedmetadata=()=>{counts.videos++;vg.append(v);pending--;check()};v.onerror=()=>{pending--;check()};if(v.preload==="none"){counts.videos++;vg.append(v);pending--;check()}});
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;
+ document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));
+ pg.classList.toggle("hidden",tab!=="photos");vg.classList.toggle("hidden",tab!=="videos");if(tab!=="videos")vg.querySelectorAll("video").forEach(v=>v.pause());check();});
+lb.onclick=()=>lb.style.display="none";check();
+</script>
+<script src="js/auth.js"></script></body></html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Create Account | SKR MC SERVER</title><link rel="stylesheet" href="css/auth.css">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script></head><body data-page="signup">
+<header class="topbar"><a class="brand" href="index.html"><img src="assets/logo.svg" alt="SKR"> SKR MC SERVER</a>
+<nav class="nav-links"><a href="index.html">Home</a><a href="about.html">About</a><a href="rules.html">Rules</a><a href="gallery.html">Gallery</a><a href="feedback.html">Feedback</a>
+<a class="btn btn-outline" data-auth="out" href="login.html">Login</a>
+<a class="btn btn-outline" data-auth="out" href="signup.html">Create Account</a>
+<a class="btn btn-outline hidden" data-auth="in" href="account.html">👤 <span data-user-name></span></a>
+<a class="btn btn-outline hidden" data-auth="in" href="#" data-logout>Logout</a></nav></header>
+<main class="wrap"><div class="card">
+<img class="logo" src="assets/logo.svg" alt="SKR logo"><h1>Create Account</h1><p class="sub">Join the SKR MC SERVER community</p>
+<div id="msg" class="msg"></div>
+<form id="signupForm" novalidate>
+<div class="field"><label>Full name / Player name</label><input type="text" name="name" placeholder="Steve_Gamer" required autocomplete="name"></div>
+<div class="field"><label>Email</label><input type="email" name="email" placeholder="you@example.com" required autocomplete="email"></div>
+<div class="field"><label>Password</label><input type="password" name="password" placeholder="Min 8 characters" required autocomplete="new-password"><button type="button" class="eye">Show</button>
+<div class="meter" id="meter"><span></span></div><div class="hint">Use 8+ characters with letters, numbers and a symbol.</div></div>
+<div class="field"><label>Confirm password</label><input type="password" name="confirm" placeholder="Repeat password" required autocomplete="new-password"></div>
+<div class="row"><label><input type="checkbox" name="terms"> I agree to the server rules</label></div>
+<button class="btn btn-primary" type="submit">Create Account</button></form>
+<p class="switch">Already have an account? <a href="login.html">Login</a></p>
+<p class="hint mode-note" style="text-align:center;margin-top:12px"></p>
+</div></main><script src="js/auth.js"></script></body></html>

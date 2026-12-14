@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>About | SKR MC SERVER</title><link rel="icon" href="assets/logo.svg"><link rel="stylesheet" href="css/auth.css">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script></head><body data-page="about">
+<header class="topbar"><a class="brand" href="index.html"><img src="assets/logo.svg" alt="SKR"> SKR MC SERVER</a>
+<nav class="nav-links"><a href="index.html">Home</a><a href="about.html">About</a><a href="rules.html">Rules</a><a href="gallery.html">Gallery</a><a href="feedback.html">Feedback</a>
+<a class="btn btn-outline" data-auth="out" href="login.html">Login</a>
+<a class="btn btn-outline" data-auth="out" href="signup.html">Create Account</a>
+<a class="btn btn-outline hidden" data-auth="in" href="account.html">👤 <span data-user-name></span></a>
+<a class="btn btn-outline hidden" data-auth="in" href="#" data-logout>Logout</a></nav></header>
+<main class="page"><h1>About <span>SKR MC SERVER</span></h1><p class="sub">A friendly Minecraft survival multiplayer server for friends and new players.</p>
+<div class="panel"><h3>Who we are</h3><p>SKR MC SERVER is a community Minecraft server where players build, explore and survive together. Everyone is welcome as long as they respect the rules.</p></div>
+<div class="panel"><h3>Server details</h3><ul><li><b>Server name:</b> SKR MC SERVER</li><li><b>Server IP:</b> <code>Kathikworldsmp.aternos.me:58359</code></li><li><b>Hosting:</b> Aternos (starts on demand, may be offline until someone starts it)</li><li><b>Mode:</b> Survival multiplayer</li></ul>
+<p style="margin-top:12px"><button class="btn btn-primary" style="width:auto" id="copyBtn">Copy Server IP</button></p></div>
+<div class="panel"><h3>How to join</h3><ul><li>Open Minecraft and go to <b>Multiplayer</b>.</li><li>Click <b>Add Server</b>, enter the name and paste the IP.</li><li>Press <b>Done</b> and join. If it is offline, ask the owner to start it on Aternos.</li></ul></div>
+<div class="panel"><h3>Join the community</h3><p>Create an account to send feedback and stay connected. <a href="signup.html">Create account</a> · <a href="feedback.html">Send feedback</a></p></div>
+</main>
+<script>document.getElementById("copyBtn").onclick=async()=>{const ip="Kathikworldsmp.aternos.me:58359";try{await navigator.clipboard.writeText(ip)}catch(e){}document.getElementById("copyBtn").textContent="Copied!";setTimeout(()=>document.getElementById("copyBtn").textContent="Copy Server IP",1500)}</script>
+<footer>© 2026 SKR MC SERVER. Not affiliated with Mojang or Microsoft.</footer><script src="js/auth.js"></script></body></html>

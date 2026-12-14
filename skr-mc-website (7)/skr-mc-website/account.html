@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Account | SKR MC SERVER</title><link rel="icon" href="assets/logo.svg"><link rel="stylesheet" href="css/auth.css">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script></head><body data-page="account">
+<header class="topbar"><a class="brand" href="index.html"><img src="assets/logo.svg" alt="SKR"> SKR MC SERVER</a>
+<nav class="nav-links"><a href="index.html">Home</a><a href="about.html">About</a><a href="rules.html">Rules</a><a href="gallery.html">Gallery</a><a href="feedback.html">Feedback</a>
+<a class="btn btn-outline" data-auth="out" href="login.html">Login</a>
+<a class="btn btn-outline" data-auth="out" href="signup.html">Create Account</a>
+<a class="btn btn-outline hidden" data-auth="in" href="account.html">👤 <span data-user-name></span></a>
+<a class="btn btn-outline hidden" data-auth="in" href="#" data-logout>Logout</a></nav></header>
+<main class="wrap"><div class="card" style="text-align:center">
+<div class="avatar" id="av">?</div><h1 id="uname">Your Account</h1><p class="sub" id="uemail"></p>
+<div class="panel" style="text-align:left"><h3>Welcome to SKR MC SERVER</h3><p>Server IP: <code>Kathikworldsmp.aternos.me:58359</code></p></div>
+<a class="btn btn-primary" href="feedback.html" style="margin-bottom:10px">Send Feedback</a><br>
+<a class="btn btn-outline" href="#" data-logout style="width:100%">Logout</a></div></main>
+<script src="js/auth.js"></script>
+<script>SKRAuth.ready(u=>{if(!u)return;document.getElementById("uname").textContent=u.name;document.getElementById("uemail").textContent=u.email;
+const a=document.getElementById("av");if(u.photo){a.innerHTML='<img src="'+u.photo+'" alt="">'}else a.textContent=u.name.charAt(0).toUpperCase();});</script>
+</body></html>

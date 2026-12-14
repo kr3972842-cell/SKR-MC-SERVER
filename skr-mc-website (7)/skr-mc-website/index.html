@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SKR MC SERVER | Minecraft Survival Multiplayer</title>
+<meta name="description" content="Join SKR MC SERVER - a friendly Minecraft SMP. Copy the IP and play now.">
+<link rel="icon" href="assets/logo.svg"><link rel="stylesheet" href="css/auth.css"><link rel="stylesheet" href="css/style.css">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script></head>
+<body data-page="home">
+<header class="topbar"><a class="brand" href="index.html"><img src="assets/logo.svg" alt="SKR"> SKR MC SERVER</a>
+<nav class="nav-links"><a href="index.html">Home</a><a href="about.html">About</a><a href="rules.html">Rules</a><a href="gallery.html">Gallery</a><a href="feedback.html">Feedback</a>
+<a class="btn btn-outline" data-auth="out" href="login.html">Login</a>
+<a class="btn btn-outline" data-auth="out" href="signup.html">Create Account</a>
+<a class="btn btn-outline hidden" data-auth="in" href="account.html">👤 <span data-user-name></span></a>
+<a class="btn btn-outline hidden" data-auth="in" href="#" data-logout>Logout</a></nav></header>
+
+<section class="hero"><img src="assets/logo.svg" alt="SKR MC SERVER logo">
+<h1><span>SKR</span> MC <em>SERVER</em></h1>
+<p>A friendly Minecraft survival server. Build, explore and play with friends.</p>
+<div class="ip-box"><span id="ip">Kathikworldsmp.aternos.me:58359</span><button class="btn btn-primary" data-copy>Copy IP</button></div><br>
+<div class="status"><span class="dot" id="dot"></span><span id="statusText">Checking status...</span></div>
+<div class="cta"><a class="btn btn-primary" data-auth="out" href="signup.html">Create Account</a><a class="btn btn-outline" href="#join">How to Join</a></div></section>
+
+<section id="promo"><h2 class="title">Promo <span>Video</span></h2><p class="lead">Take a tour of SKR MC SERVER</p>
+<video controls preload="none" poster="assets/videos/poster1.jpg" style="width:100%;max-width:900px;display:block;margin:auto;border-radius:16px;border:1px solid var(--line);background:#000" src="assets/videos/1.mp4"></video></section>
+
+<section id="features"><h2 class="title">Server <span>Features</span></h2><p class="lead">Why players love SKR MC SERVER</p>
+<div class="grid">
+<div class="feat"><div class="ic">⛏️</div><h3>Survival SMP</h3><p>Classic multiplayer survival with a friendly community.</p></div>
+<div class="feat"><div class="ic">🛡️</div><h3>Fair &amp; Safe</h3><p>Rules against griefing and cheating keep the world fun.</p></div>
+<div class="feat"><div class="ic">🌍</div><h3>Custom Builds</h3><p>Explore builds and spawn areas made by our team.</p></div>
+<div class="feat"><div class="ic">💬</div><h3>Active Community</h3><p>Share ideas and send feedback right from the website.</p></div></div></section>
+
+<section id="join"><h2 class="title">How to <span>Join</span></h2><p class="lead">Ready in under a minute</p>
+<div class="steps">
+<div>Open Minecraft and click <b>Multiplayer</b>.</div>
+<div>Click <b>Add Server</b> and paste the server IP.</div>
+<div>Press <b>Done</b>, then join <b>SKR MC SERVER</b>.</div>
+<div>Server is on Aternos: if it shows offline, start it first and wait a minute.</div></div>
+<div class="cta"><button class="btn btn-primary" data-copy>Copy Server IP</button></div></section>
+
+<section id="galleryWrap" class="hidden"><div id="gallery-anchor"></div><div><h2 class="title">Server <span>Gallery</span></h2><p class="lead">Click a picture to enlarge</p><div class="gallery" id="gallery"></div><p style="text-align:center;margin-top:24px"><a class="btn btn-outline" href="gallery.html">View all photos &amp; videos</a></p></div></section>
+
+<section style="text-align:center"><h2 class="title">Tell us what <span>you think</span></h2><p class="lead">Your feedback helps us improve the server.</p>
+<a class="btn btn-primary" style="width:auto" href="feedback.html">Give Feedback</a></section>
+
+<footer>© 2026 SKR MC SERVER. Not affiliated with Mojang or Microsoft.</footer>
+<div id="lightbox"><img alt=""></div><div class="toast" id="toast"></div>
+<script src="js/auth.js"></script><script src="js/main.js"></script></body></html>
